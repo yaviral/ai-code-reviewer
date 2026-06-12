@@ -1,25 +1,78 @@
+'use client'
+
+import { useEffect } from 'react'
+import { useRouter } from 'next/navigation'
+import { createClient } from '@/lib/supabase/client'
+import { Navbar } from '@/components/navbar'
+
 export default function Page() {
+  const router = useRouter()
+  const supabase = createClient()
+
+  useEffect(() => {
+    const checkAuth = async () => {
+      const {
+        data: { user },
+      } = await supabase.auth.getUser()
+
+      if (user) {
+        router.push('/roaster')
+      }
+    }
+
+    checkAuth()
+  }, [router, supabase.auth])
+
   return (
-    <main className="flex min-h-screen items-center justify-center bg-background px-6 text-foreground">
-      <div className="flex flex-col items-center gap-4 text-center">
-        <svg
-          aria-hidden="true"
-          className="size-20"
-          fill="none"
-          viewBox="0 0 20 20"
-          xmlns="http://www.w3.org/2000/svg"
-          stroke="currentColor"
-          strokeWidth="0.5"
-        >
-          <path
-            d="M14.2 14.2H17V6.9375C17 4.76288 15.2371 3 13.0625 3H5.8V5.8M14.2 14.2V7.79063L7.79062 14.2H14.2ZM14.2 14.2V17H6.9375C4.76288 17 3 15.2371 3 13.0625V5.8H5.8M5.8 5.8V12.2313L12.2313 5.8H5.8Z"
-            strokeLinejoin="round"
-          />
-        </svg>
-        <p className="text-sm font-medium text-muted-foreground">
-          Start building with v0 by writing a prompt.
-        </p>
-      </div>
-    </main>
+    <>
+      <Navbar />
+      <main className="flex min-h-[calc(100vh-65px)] flex-col items-center justify-center px-6">
+        <div className="text-center max-w-2xl">
+          <h1 className="text-5xl font-bold text-foreground mb-4">
+            RoastMyCode
+          </h1>
+          <p className="text-xl text-muted-foreground mb-8">
+            Get brutally honest, AI-powered code reviews. Because your code deserves{' '}
+            <span className="text-primary">brutal honesty</span>.
+          </p>
+
+          <div className="flex flex-col sm:flex-row gap-4 justify-center">
+            <a
+              href="/auth/signup"
+              className="px-8 py-3 bg-primary text-primary-foreground font-bold font-mono text-base hover:bg-red-600 transition-colors"
+            >
+              Get Started
+            </a>
+            <a
+              href="/auth/login"
+              className="px-8 py-3 border border-border text-foreground font-bold font-mono text-base hover:bg-card transition-colors"
+            >
+              Sign In
+            </a>
+          </div>
+
+          <div className="mt-16 grid grid-cols-1 md:grid-cols-3 gap-8">
+            <div className="text-left">
+              <h3 className="text-lg font-bold text-foreground mb-2">Brutally Honest</h3>
+              <p className="text-muted-foreground">
+                No sugar-coating. Get real feedback on bugs, bad practices, and performance issues.
+              </p>
+            </div>
+            <div className="text-left">
+              <h3 className="text-lg font-bold text-foreground mb-2">AI-Powered</h3>
+              <p className="text-muted-foreground">
+                Claude AI analyzes your code and delivers insights in plain English with personality.
+              </p>
+            </div>
+            <div className="text-left">
+              <h3 className="text-lg font-bold text-foreground mb-2">Multi-Language</h3>
+              <p className="text-muted-foreground">
+                JavaScript, Python, Go, Rust, Java, C#, C++, PHP, Ruby and more.
+              </p>
+            </div>
+          </div>
+        </div>
+      </main>
+    </>
   )
 }
